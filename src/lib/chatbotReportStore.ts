@@ -420,6 +420,8 @@ export async function dispatchWeeklyReportToPastor(
 
   state.lastSentSundayKey = dateKey;
   state.lastSentAtIso = now.toISOString();
+  // Clear all recorded messages/contacts immediately after sending the Sunday report
+  state.contacts = [];
   saveChatbotReportState(state);
 
   return {

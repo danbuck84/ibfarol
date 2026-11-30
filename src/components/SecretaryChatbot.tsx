@@ -64,16 +64,19 @@ function checkAndTriggerSundayWeeklyReport() {
         if (data?.sundayKey) {
           window.localStorage.setItem(LAST_SUNDAY_REPORT_STORAGE_KEY, data.sundayKey);
         }
-        if (data?.sent && data?.reportPayload) {
-          fetch(`https://formsubmit.co/ajax/${CHURCH_CONSTANTS.pastorEmail}`, {
-            method: "POST",
-            keepalive: true,
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(data.reportPayload),
-          }).catch(() => {});
+        if (data?.sent) {
+          window.localStorage.removeItem(CONTACTS_LOG_STORAGE_KEY);
+          if (data?.reportPayload) {
+            fetch(`https://formsubmit.co/ajax/${CHURCH_CONSTANTS.pastorEmail}`, {
+              method: "POST",
+              keepalive: true,
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(data.reportPayload),
+            }).catch(() => {});
+          }
         }
       })
       .catch(() => {});
