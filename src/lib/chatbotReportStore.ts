@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -27,6 +28,14 @@ export type ChatbotReportState = {
   contacts: ChatbotContactRecord[];
 };
 
+type EncryptedDiskEnvelope = {
+  version: 1;
+  algorithm: "aes-256-gcm";
+  iv: string;
+  authTag: string;
+  ciphertext: string;
+};
+
 export type WeeklyReportEmailPayload = {
   Tipo: string;
   Periodo: string;
@@ -50,6 +59,93 @@ const DEFAULT_STATE: ChatbotReportState = {
   lastSentAtIso: null,
   contacts: [],
 };
+
+/**
+ * Derives a 256-bit (32-byte) key for AES-256-GCM encryption at rest.
+ */
+function getEncryptionKey(): Buffer {
+  const secretMaterial =
+    process.env.CHATBOT_ENCRYPTION_KEY ||
+    process.env.OPENROUTER_API_KEY ||
+    process.env.NVIDIA_API_KEY ||
+    "ibfarol-default-server-vault-key-2026";
+  return crypto
+    .createHash("sha256")
+    .update(`ibfarol-aes-256-gcm::${secretMaterial}`)
+    .digest();
+}
+
+function encryptState(state: ChatbotReportState): string {
+  const key = getEncryptionKey();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const plaintext = JSON.stringify(state);
+  const encrypted = Buffer.concat([
+    cipher.update(plaintext, "utf8"),
+    cipher.final(),
+  ]);
+  const authTag = cipher.getAuthTag();
+
+  const envelope: EncryptedDiskEnvelope = {
+    version: 1,
+    algorithm: "aes-256-gcm",
+    iv: iv.toString("base64"),
+    authTag: authTag.toString("base64"),
+    ciphertext: encrypted.toString("base64"),
+  };
+
+  return JSON.stringify(envelope);
+}
+
+function decryptState(rawContent: string): ChatbotReportState | null {
+  try {
+    const parsed = JSON.parse(rawContent);
+
+    // Handle encrypted AES-256-GCM envelope
+    if (
+      parsed &&
+      parsed.version === 1 &&
+      parsed.algorithm === "aes-256-gcm" &&
+      typeof parsed.iv === "string" &&
+      typeof parsed.authTag === "string" &&
+      typeof parsed.ciphertext === "string"
+    ) {
+      const key = getEncryptionKey();
+      const iv = Buffer.from(parsed.iv, "base64");
+      const authTag = Buffer.from(parsed.authTag, "base64");
+      const ciphertext = Buffer.from(parsed.ciphertext, "base64");
+
+      const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+      decipher.setAuthTag(authTag);
+      const decrypted = Buffer.concat([
+        decipher.update(ciphertext),
+        decipher.final(),
+      ]).toString("utf8");
+
+      const state = JSON.parse(decrypted) as ChatbotReportState;
+      if (state && Array.isArray(state.contacts)) {
+        return {
+          lastSentSundayKey: state.lastSentSundayKey || null,
+          lastSentAtIso: state.lastSentAtIso || null,
+          contacts: state.contacts,
+        };
+      }
+      return null;
+    }
+
+    // Migrate legacy plaintext format if encountered
+    if (parsed && Array.isArray(parsed.contacts)) {
+      return {
+        lastSentSundayKey: parsed.lastSentSundayKey || null,
+        lastSentAtIso: parsed.lastSentAtIso || null,
+        contacts: parsed.contacts,
+      };
+    }
+  } catch {
+    // Decryption or parse failure
+  }
+  return null;
+}
 
 export function getBrazilDateInfo(now: Date = new Date()): {
   dateKey: string;
@@ -99,6 +195,21 @@ export function getBrazilDateInfo(now: Date = new Date()): {
 function getStorageFilePaths(): string[] {
   const paths: string[] = [];
   try {
+    paths.push(path.join(process.cwd(), ".data", "chatbot-contacts.enc.json"));
+  } catch {
+    // ignore
+  }
+  try {
+    paths.push(path.join(os.tmpdir(), "ibfarol-chatbot-contacts.enc.json"));
+  } catch {
+    // ignore
+  }
+  return paths;
+}
+
+function getLegacyPlaintextPaths(): string[] {
+  const paths: string[] = [];
+  try {
     paths.push(path.join(process.cwd(), ".data", "chatbot-contacts.json"));
   } catch {
     // ignore
@@ -111,18 +222,27 @@ function getStorageFilePaths(): string[] {
   return paths;
 }
 
+function removeLegacyPlaintextFiles(): void {
+  for (const legacyPath of getLegacyPlaintextPaths()) {
+    try {
+      if (fs.existsSync(legacyPath)) {
+        fs.unlinkSync(legacyPath);
+      }
+    } catch {
+      // ignore
+    }
+  }
+}
+
 function readStateFromDisk(): ChatbotReportState | null {
+  removeLegacyPlaintextFiles();
   for (const filePath of getStorageFilePaths()) {
     try {
       if (fs.existsSync(filePath)) {
         const raw = fs.readFileSync(filePath, "utf8");
-        const parsed = JSON.parse(raw) as ChatbotReportState;
-        if (parsed && Array.isArray(parsed.contacts)) {
-          return {
-            lastSentSundayKey: parsed.lastSentSundayKey || null,
-            lastSentAtIso: parsed.lastSentAtIso || null,
-            contacts: parsed.contacts,
-          };
+        const state = decryptState(raw);
+        if (state) {
+          return state;
         }
       }
     } catch {
@@ -133,18 +253,56 @@ function readStateFromDisk(): ChatbotReportState | null {
 }
 
 function writeStateToDisk(state: ChatbotReportState): void {
+  removeLegacyPlaintextFiles();
+  const encryptedPayload = encryptState(state);
+  let wrotePrimary = false;
+
   for (const filePath of getStorageFilePaths()) {
     try {
-      const dir = path.dirname(filePath);
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
+      if (!wrotePrimary) {
+        const dir = path.dirname(filePath);
+        if (!fs.existsSync(dir)) {
+          fs.mkdirSync(dir, { recursive: true });
+        }
+        fs.writeFileSync(filePath, encryptedPayload, { encoding: "utf8", mode: 0o600 });
+        wrotePrimary = true;
+      } else if (fs.existsSync(filePath)) {
+        // Keep secondary fallback path in sync or remove stale copies
+        fs.writeFileSync(filePath, encryptedPayload, { encoding: "utf8", mode: 0o600 });
       }
-      fs.writeFileSync(filePath, JSON.stringify(state, null, 2), "utf8");
-      return;
     } catch {
       // Fall back to next path (e.g. os.tmpdir() on serverless read-only root)
     }
   }
+}
+
+/**
+ * Permanently wipes all stored contact records from memory and all server disk locations,
+ * keeping only the encrypted timestamp marker that this Sunday's report was already sent.
+ */
+export function purgeAllContactsFromServer(sundayKey: string, sentAtIso: string): void {
+  const cleanState: ChatbotReportState = {
+    lastSentSundayKey: sundayKey,
+    lastSentAtIso: sentAtIso,
+    contacts: [],
+  };
+
+  globalThis.__ibfarolChatbotReportState = cleanState;
+  removeLegacyPlaintextFiles();
+
+  // Delete all existing storage files first so no residual ciphertext blocks remain
+  for (const filePath of getStorageFilePaths()) {
+    try {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  // Write fresh encrypted state with empty contacts array
+  writeStateToDisk(cleanState);
 }
 
 export function loadChatbotReportState(): ChatbotReportState {
@@ -361,22 +519,6 @@ export async function dispatchWeeklyReportToPastor(
   const { dateKey, isSunday } = getBrazilDateInfo(now);
   const state = loadChatbotReportState();
 
-  // Merge any extra client-side contacts into server state first
-  if (Array.isArray(options.extraContacts) && options.extraContacts.length > 0) {
-    const existingIds = new Set(state.contacts.map((c) => c.id));
-    let added = false;
-    for (const item of options.extraContacts) {
-      if (item && item.id && !existingIds.has(item.id)) {
-        state.contacts.push(item);
-        existingIds.add(item.id);
-        added = true;
-      }
-    }
-    if (added) {
-      saveChatbotReportState(state);
-    }
-  }
-
   if (!options.force) {
     if (!isSunday) {
       return {
@@ -418,11 +560,8 @@ export async function dispatchWeeklyReportToPastor(
     console.error("Failed to send weekly report server-side:", err);
   }
 
-  state.lastSentSundayKey = dateKey;
-  state.lastSentAtIso = now.toISOString();
-  // Clear all recorded messages/contacts immediately after sending the Sunday report
-  state.contacts = [];
-  saveChatbotReportState(state);
+  // Permanently delete all recorded messages/contacts from memory and all server files
+  purgeAllContactsFromServer(dateKey, now.toISOString());
 
   return {
     sent: true,

@@ -17,20 +17,11 @@ type ActivePanel = "chat" | "counseling_form" | "pastor_form";
 const CONTACTS_LOG_STORAGE_KEY = "ibfarol_chatbot_contacts_log";
 const LAST_SUNDAY_REPORT_STORAGE_KEY = "ibfarol_chatbot_last_sunday_report";
 
-function saveContactToBrowserLog(record: unknown) {
-  if (!record || typeof record !== "object") return;
-  try {
-    const raw = window.localStorage.getItem(CONTACTS_LOG_STORAGE_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    const nextList = Array.isArray(list) ? [...list, record].slice(-500) : [record];
-    window.localStorage.setItem(CONTACTS_LOG_STORAGE_KEY, JSON.stringify(nextList));
-  } catch {
-    // Ignore storage errors
-  }
-}
-
 function checkAndTriggerSundayWeeklyReport() {
   try {
+    // Ensure no unencrypted contact logs remain in browser storage
+    window.localStorage.removeItem(CONTACTS_LOG_STORAGE_KEY);
+
     const now = new Date();
     const weekday = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Sao_Paulo",
@@ -49,15 +40,10 @@ function checkAndTriggerSundayWeeklyReport() {
     const lastSentKey = window.localStorage.getItem(LAST_SUNDAY_REPORT_STORAGE_KEY);
     if (lastSentKey === todayKey) return;
 
-    const rawContacts = window.localStorage.getItem(CONTACTS_LOG_STORAGE_KEY);
-    const localContacts = rawContacts ? JSON.parse(rawContacts) : [];
-
     fetch("/api/chat/weekly-report", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contacts: Array.isArray(localContacts) ? localContacts : [],
-      }),
+      body: JSON.stringify({}),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -378,10 +364,6 @@ export default function SecretaryChatbot() {
       const data = await res.json();
       const action: SecretaryAction | null = data?.action || null;
 
-      if (data?.recordedContact) {
-        saveContactToBrowserLog(data.recordedContact);
-      }
-
       if (action) {
         dispatchBrowserEmailNotification(action);
       }
@@ -466,9 +448,6 @@ export default function SecretaryChatbot() {
         }),
       });
       const data = await res.json();
-      if (data?.recordedContact) {
-        saveContactToBrowserLog(data.recordedContact);
-      }
       checkAndTriggerSundayWeeklyReport();
 
       setMessages((prev) => [
@@ -539,9 +518,6 @@ export default function SecretaryChatbot() {
         }),
       });
       const data = await res.json();
-      if (data?.recordedContact) {
-        saveContactToBrowserLog(data.recordedContact);
-      }
       checkAndTriggerSundayWeeklyReport();
 
       setMessages((prev) => [
