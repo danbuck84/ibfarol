@@ -6,6 +6,11 @@ import {
   generateLocalFallbackReply,
   SecretaryAction,
 } from "@/lib/churchKnowledge";
+import {
+  dispatchWeeklyReportToPastor,
+  recordChatbotActionContact,
+  recordChatbotInteraction,
+} from "@/lib/chatbotReportStore";
 
 type ChatMessage = {
   id?: string;
@@ -130,7 +135,9 @@ export async function POST(req: NextRequest) {
     // Handle direct inline form submissions (1-click Counseling or Pastor Message form inside chat)
     if (body.directAction) {
       const directAction = body.directAction as SecretaryAction;
+      const recordedContact = recordChatbotActionContact(directAction);
       await notifyPastorServerSide(directAction);
+      void dispatchWeeklyReportToPastor().catch(() => {});
 
       if (directAction.type === "SCHEDULE_COUNSELING") {
         const { name, contact, modality, preferredTime } = directAction.payload;
@@ -140,6 +147,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({
           reply,
           action: directAction,
+          recordedContact,
           modelUsed: "direct-action",
         });
       }
@@ -152,6 +160,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({
           reply,
           action: directAction,
+          recordedContact,
           modelUsed: "direct-action",
         });
       }
@@ -218,13 +227,16 @@ export async function POST(req: NextRequest) {
             continue;
           }
 
+          const recordedContact = recordChatbotInteraction(lastUserMessage, cleanReply, action);
           if (action) {
             await notifyPastorServerSide(action);
           }
+          void dispatchWeeklyReportToPastor().catch(() => {});
 
           return NextResponse.json({
             reply: cleanReply,
             action,
+            recordedContact,
             modelUsed: model,
           });
         } catch (err) {
@@ -261,12 +273,15 @@ export async function POST(req: NextRequest) {
           if (rawContent.trim()) {
             const { cleanReply, action } = extractActionFromReply(rawContent);
             if (cleanReply) {
+              const recordedContact = recordChatbotInteraction(lastUserMessage, cleanReply, action);
               if (action) {
                 await notifyPastorServerSide(action);
               }
+              void dispatchWeeklyReportToPastor().catch(() => {});
               return NextResponse.json({
                 reply: cleanReply,
                 action,
+                recordedContact,
                 modelUsed: nvidiaModel,
               });
             }
@@ -283,9 +298,12 @@ export async function POST(req: NextRequest) {
       locale,
       isOngoingConversation
     );
+    const recordedContact = recordChatbotInteraction(lastUserMessage, fallbackReply, null);
+    void dispatchWeeklyReportToPastor().catch(() => {});
     return NextResponse.json({
       reply: fallbackReply,
       action: null,
+      recordedContact,
       modelUsed: "local-knowledge",
       missingApiKey: !openRouterKey && !nvidiaKey,
     });

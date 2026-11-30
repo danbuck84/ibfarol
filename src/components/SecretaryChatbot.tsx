@@ -14,6 +14,74 @@ type UiMessage = {
 
 type ActivePanel = "chat" | "counseling_form" | "pastor_form";
 
+const CONTACTS_LOG_STORAGE_KEY = "ibfarol_chatbot_contacts_log";
+const LAST_SUNDAY_REPORT_STORAGE_KEY = "ibfarol_chatbot_last_sunday_report";
+
+function saveContactToBrowserLog(record: unknown) {
+  if (!record || typeof record !== "object") return;
+  try {
+    const raw = window.localStorage.getItem(CONTACTS_LOG_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const nextList = Array.isArray(list) ? [...list, record].slice(-500) : [record];
+    window.localStorage.setItem(CONTACTS_LOG_STORAGE_KEY, JSON.stringify(nextList));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function checkAndTriggerSundayWeeklyReport() {
+  try {
+    const now = new Date();
+    const weekday = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo",
+      weekday: "short",
+    }).format(now);
+
+    if (weekday !== "Sun") return;
+
+    const todayKey = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Sao_Paulo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(now);
+
+    const lastSentKey = window.localStorage.getItem(LAST_SUNDAY_REPORT_STORAGE_KEY);
+    if (lastSentKey === todayKey) return;
+
+    const rawContacts = window.localStorage.getItem(CONTACTS_LOG_STORAGE_KEY);
+    const localContacts = rawContacts ? JSON.parse(rawContacts) : [];
+
+    fetch("/api/chat/weekly-report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contacts: Array.isArray(localContacts) ? localContacts : [],
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.sundayKey) {
+          window.localStorage.setItem(LAST_SUNDAY_REPORT_STORAGE_KEY, data.sundayKey);
+        }
+        if (data?.sent && data?.reportPayload) {
+          fetch(`https://formsubmit.co/ajax/${CHURCH_CONSTANTS.pastorEmail}`, {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(data.reportPayload),
+          }).catch(() => {});
+        }
+      })
+      .catch(() => {});
+  } catch {
+    // Ignore client errors
+  }
+}
+
 function dispatchBrowserEmailNotification(action: SecretaryAction) {
   try {
     if (action.type === "SCHEDULE_COUNSELING") {
@@ -219,6 +287,7 @@ export default function SecretaryChatbot() {
     } catch {
       // Ignore storage errors
     }
+    checkAndTriggerSundayWeeklyReport();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -306,9 +375,14 @@ export default function SecretaryChatbot() {
       const data = await res.json();
       const action: SecretaryAction | null = data?.action || null;
 
+      if (data?.recordedContact) {
+        saveContactToBrowserLog(data.recordedContact);
+      }
+
       if (action) {
         dispatchBrowserEmailNotification(action);
       }
+      checkAndTriggerSundayWeeklyReport();
 
       const assistantMsg: UiMessage = {
         id: `assistant-${Date.now()}`,
@@ -389,6 +463,10 @@ export default function SecretaryChatbot() {
         }),
       });
       const data = await res.json();
+      if (data?.recordedContact) {
+        saveContactToBrowserLog(data.recordedContact);
+      }
+      checkAndTriggerSundayWeeklyReport();
 
       setMessages((prev) => [
         ...prev,
@@ -458,6 +536,10 @@ export default function SecretaryChatbot() {
         }),
       });
       const data = await res.json();
+      if (data?.recordedContact) {
+        saveContactToBrowserLog(data.recordedContact);
+      }
+      checkAndTriggerSundayWeeklyReport();
 
       setMessages((prev) => [
         ...prev,
