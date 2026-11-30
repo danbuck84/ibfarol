@@ -46,3 +46,6 @@ next-env.d.ts
 **/public/worker-*.js
 **/public/fallback-\*.js
 **/public/swe-worker-*.js
+
+# logs locais
+*.log
