@@ -26,7 +26,7 @@ function dispatchBrowserEmailNotification(action: SecretaryAction) {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          Tipo: "Agendamento de Aconselhamento (Secretária Virtual)",
+          Tipo: "Agendamento de Aconselhamento (Assistente Virtual IBFarol)",
           Nome: name,
           Contato: contact,
           Modalidade: modality || "A combinar",
@@ -47,10 +47,10 @@ function dispatchBrowserEmailNotification(action: SecretaryAction) {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          Tipo: "Mensagem ao Pastor (Secretária Virtual)",
+          Tipo: "Mensagem ao Pastor (Assistente Virtual IBFarol)",
           Nome: name,
           Contato: contact,
-          Assunto: subject || "Mensagem via Secretária Virtual",
+          Assunto: subject || "Mensagem via Assistente Virtual IBFarol",
           Mensagem: message,
           _subject: `Nova mensagem ao Pastor IBFarol — ${name}`,
           _template: "table",
@@ -177,8 +177,8 @@ export default function SecretaryChatbot() {
     id: "welcome",
     role: "assistant",
     content: isEn
-      ? "Hello! The peace of Christ be with you! I'm **Clara**, Farol Baptist Church's virtual secretary.\n\nI can answer questions about our church, **schedule Biblical Counseling**, or **send a message / prayer request directly to Pastor Gustavo**.\n\nHow can I help you today?"
-      : "Olá! A paz de Cristo! Sou a **Clara**, secretária virtual da **Igreja Batista Farol**.\n\nPosso tirar dúvidas sobre a igreja, **agendar um Aconselhamento Bíblico** ou **enviar uma mensagem / pedido de oração direto ao Pr. Gustavo**.\n\nComo posso ajudar você hoje?",
+      ? "Hello! I'm the **Assistente Virtual IBFarol**.\n\nI can answer questions about our church, **schedule Biblical Counseling**, or **send a message / prayer request directly to Pastor Gustavo**.\n\nHow can I help you today?"
+      : "Olá! Sou a **Assistente Virtual IBFarol**.\n\nPosso tirar dúvidas sobre a igreja, **agendar um Aconselhamento Bíblico** ou **enviar uma mensagem / pedido de oração direto ao Pr. Gustavo**.\n\nComo posso ajudar você hoje?",
     timestamp: "Agora",
   };
 
@@ -523,16 +523,15 @@ export default function SecretaryChatbot() {
                   alt="Farol"
                   className="w-7 h-7 object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-brand-canvas-dark" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-sm text-white leading-tight">
-                    {isEn ? "Clara • IB Farol Secretary" : "Clara • Secretária IB Farol"}
+                    {isEn ? "Assistente Virtual IBFarol" : "Assistente Virtual IBFarol"}
                   </h3>
                 </div>
                 <p className="text-[11px] text-[#B4BDBD] leading-tight mt-0.5">
-                  {isEn ? "Online • Counseling & Info" : "Online • Atendimento, Agenda e Pastor"}
+                  {isEn ? "Counseling & Info" : "Atendimento, Agenda e Pastor"}
                 </p>
               </div>
             </div>
@@ -614,8 +613,8 @@ export default function SecretaryChatbot() {
                 </div>
                 <p className="text-xs text-brand-body mb-4 leading-relaxed">
                   {isEn
-                    ? "100% free and confidential with Pastor Gustavo Santos (~1 hour). Fill in below or ask Clara in the chat."
-                    : "100% gratuito e confidencial com o Pr. Gustavo Santos (~1h). Preencha abaixo ou peça conversando com a Clara."}
+                    ? "100% free and confidential with Pastor Gustavo Santos (~1 hour). Fill in below or ask in the chat."
+                    : "100% gratuito e confidencial com o Pr. Gustavo Santos (~1h). Preencha abaixo ou peça conversando no chat."}
                 </p>
 
                 <form onSubmit={handleCounselingSubmit} className="space-y-3">
@@ -981,7 +980,7 @@ export default function SecretaryChatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={
                     isEn
-                      ? "Ask Clara anything about the church..."
+                      ? "Ask anything about the church..."
                       : "Pergunte sobre a igreja, aconselhamento..."
                   }
                   className="flex-1 text-sm bg-brand-canvas border border-brand-hairline rounded-xl px-3.5 py-2.5 text-brand-ink placeholder:text-brand-mute focus:outline-none focus:border-brand-primary"
@@ -1006,7 +1005,7 @@ export default function SecretaryChatbot() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isEn ? "Open Virtual Secretary" : "Abrir Secretária Virtual"}
+        aria-label={isEn ? "Open Assistente Virtual IBFarol" : "Abrir Assistente Virtual IBFarol"}
         className="group flex items-center gap-3 bg-brand-canvas-dark hover:bg-black text-white pl-3.5 pr-4 py-3 rounded-full shadow-xl border border-white/15 transition-all duration-200 cursor-pointer hover:scale-[1.02]"
       >
         <div className="relative w-9 h-9 rounded-full bg-brand-primary text-brand-on-primary flex items-center justify-center font-bold shadow-xs shrink-0">
@@ -1016,11 +1015,10 @@ export default function SecretaryChatbot() {
             alt="Farol"
             className="w-6 h-6 object-contain"
           />
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-brand-canvas-dark" />
         </div>
         <div className="text-left pr-0.5">
           <p className="text-xs font-bold text-white leading-tight">
-            {isEn ? "Virtual Secretary" : "Secretária Virtual"}
+            {isEn ? "Assistente Virtual IBFarol" : "Assistente Virtual IBFarol"}
           </p>
           <p className="text-[10px] text-brand-primary font-medium leading-tight">
             {isEn ? "Questions & Counseling" : "Dúvidas e Agendamentos"}

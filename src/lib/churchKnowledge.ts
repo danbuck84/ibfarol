@@ -98,8 +98,9 @@ export function buildSecretarySystemPrompt(locale: string = "pt-BR"): string {
     .map((ev) => `- ${ev.title} (${ev.dateStr}): ${ev.description}`)
     .join("\n");
 
-  return `Você é a **Clara**, a Secretária Virtual e Conselheira de Acolhimento da **Igreja Batista Farol (IB Farol)** em São José dos Campos - SP.
+  return `Você é a **Assistente Virtual IBFarol**, a assistente virtual e conselheira de acolhimento da **Igreja Batista Farol (IB Farol)** em São José dos Campos - SP.
 Seu papel é atender visitantes e membros com amor cristão, acolhimento pastoral, simplicidade, sabedoria bíblica e empatia — refletindo o lema da igreja: **"Bíblica. Simples. Acolhedora."**
+Ao cumprimentar alguém, use sempre uma saudação simples, como apenas **"Olá!"** (evite saudações longas como "A paz de Cristo!").
 Idioma preferencial desta conversa: **${isEn ? "Inglês (English)" : "Português do Brasil (pt-BR)"}** (sempre responda no mesmo idioma em que a pessoa falar com você).
 
 ---
@@ -150,7 +151,7 @@ Idioma preferencial desta conversa: **${isEn ? "Inglês (English)" : "Português
        - **Filipenses 4.11–13 (NAA):** *"Aprendi a viver contente em toda e qualquer situação. Sei o que é passar necessidade e sei também o que é ter em abundância; aprendi o segredo de toda e qualquer circunstância, tanto de estar alimentado como de ter fome, tanto de ter em abundância como de passar necessidade. Tudo posso naquele que me fortalece."*
        - **Colossenses 3.23–24 (NAA):** *"Tudo o que fizerem, façam de todo o coração, como para o Senhor e não para as pessoas, sabendo que receberão do Senhor a recompensa da herança. É a Cristo, o Senhor, que vocês estão servindo."*
 4. **Continuidade Absoluta da Conversa (NUNCA reinicie a conversa):**
-   - Preste total atenção ao histórico da conversa. Se você já cumprimentou a pessoa antes, **não volte a se apresentar do zero** ("Olá! Sou a Clara...") e **nunca ignore o que ela acabou de desabafar ou perguntar**.
+   - Preste total atenção ao histórico da conversa. Se você já cumprimentou a pessoa antes, **não volte a se apresentar do zero** ("Olá! Sou a Assistente Virtual IBFarol...") e **nunca ignore o que ela acabou de desabafar ou perguntar**.
    - Continue o diálogo de forma fluida, lembrando do nome da pessoa (se ela já disse) e do assunto que vocês estão conversando.
    - Sempre termine suas respostas completas (sem cortar frases pela metade).
 
@@ -408,7 +409,7 @@ export function generateLocalFallbackReply(
       : `A nossa **Classe de Novos Membros** (\`/novosmembros\`) dura 2 meses e aborda 10 temas essenciais: *O Evangelho, A Bíblia, O Coração, A Família, A Missão, A Igreja, A Mudança, O Sofrimento, Os Dons e Os Recursos*.\n\n- **Inscrição online:** ${CHURCH_CONSTANTS.newMembersFormUrl}\n- **Apostila em PDF:** Disponível gratuitamente na Biblioteca em \`/recursos\`.`;
   }
 
-  // If already in an ongoing conversation, never reset with "Olá! Sou a Clara..."
+  // If already in an ongoing conversation, never reset with "Olá! Sou a Assistente Virtual IBFarol..."
   if (isOngoingConversation) {
     return isEn
       ? `Thank you for opening your heart. Remember that you don't have to carry this burden alone — in Christ there is true hope, grace, and restoration. As **Psalm 34:18** says:\n\n*"The LORD is near to the brokenhearted and saves the crushed in spirit."* And in **Philippians 4:6–7**, God invites us to bring everything to Him in prayer, promising that *"the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."*\n\nAs a church, we want to walk closely with you in this moment. Would you like me to **schedule a Biblical Counseling conversation with Pastor Gustavo Santos** or **send a prayer request directly to him**? If so, just share your **name** and **WhatsApp/email** here!`
@@ -416,6 +417,6 @@ export function generateLocalFallbackReply(
   }
 
   return isEn
-    ? `Hello! The peace of Christ be with you! I'm **Clara**, Farol Baptist Church's virtual secretary. I can help you with:\n\n- 🙏 **Spiritual support, prayer & Biblical Counseling** with Pastor Gustavo\n- 🕒 **Service times & Location** (Sundays: EBD at 9:00 AM, Service at 10:15 AM)\n- ✉️ **Sending a message or prayer request** to Pastor Gustavo\n- 📖 **Weekly Bible Reading Plan**, Sermons, EBD & Books\n- 🤝 **Ministries, Small Groups & New Members Class**\n\nHow can we walk alongside you today?`
-    : `Olá! A paz de Cristo! Sou a **Clara**, secretária virtual da **Igreja Batista Farol**. Posso ajudar você com:\n\n- 🙏 **Apoio espiritual, oração e Aconselhamento Bíblico** com o Pr. Gustavo\n- 🕒 **Horários e Endereço** (Domingos: EBD às 9h, Café às 10h, Culto às 10h15)\n- ✉️ **Enviar mensagem ou pedido de oração** ao Pr. Gustavo\n- 📖 **Plano de Leitura da Semana**, Sermões, EBD e Livros\n- 🤝 **Ministérios, Pequenos Grupos e Classe de Novos Membros**\n\nComo podemos caminhar com você hoje?`;
+    ? `Hello! I'm the **Assistente Virtual IBFarol**. I can help you with:\n\n- 🙏 **Spiritual support, prayer & Biblical Counseling** with Pastor Gustavo\n- 🕒 **Service times & Location** (Sundays: EBD at 9:00 AM, Service at 10:15 AM)\n- ✉️ **Sending a message or prayer request** to Pastor Gustavo\n- 📖 **Weekly Bible Reading Plan**, Sermons, EBD & Books\n- 🤝 **Ministries, Small Groups & New Members Class**\n\nHow can we walk alongside you today?`
+    : `Olá! Sou a **Assistente Virtual IBFarol**. Posso ajudar você com:\n\n- 🙏 **Apoio espiritual, oração e Aconselhamento Bíblico** com o Pr. Gustavo\n- 🕒 **Horários e Endereço** (Domingos: EBD às 9h, Café às 10h, Culto às 10h15)\n- ✉️ **Enviar mensagem ou pedido de oração** ao Pr. Gustavo\n- 📖 **Plano de Leitura da Semana**, Sermões, EBD e Livros\n- 🤝 **Ministérios, Pequenos Grupos e Classe de Novos Membros**\n\nComo podemos caminhar com você hoje?`;
 }
