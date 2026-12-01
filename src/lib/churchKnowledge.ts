@@ -215,7 +215,6 @@ ${eventsText}
 - *Para Fora (Ação na Comunidade):*
   - **Ação Comunitária:** Líder Steve
   - **Projeto Ágape:** Líder Mafê
-  - **Jiu-jitsu:** Líder Emerson
 
 **Trilha de Próximos Passos (/proximospassos) e Classe de Novos Membros (/novosmembros):**
 - **5 Passos:** 1. Visitar (cultos de domingo) → 2. Novos Membros (classe de integração) → 3. Membresia (compromisso oficial) → 4. Pequeno Grupo (comunhão nas quartas) → 5. Servir (ministérios).
@@ -399,8 +398,8 @@ export function generateLocalFallbackReply(
 
   if (q.includes("ministerio") || q.includes("servir") || q.includes("kids") || q.includes("jovens") || q.includes("louvor") || q.includes("ministries")) {
     return isEn
-      ? `Our ministries at **IB Farol** (\`/ministerios\`):\n\n**Inside the Church:**\n- **.JPEG (Youth):** Gustavo\n- **Farol Kids (Children):** Débora\n- **Worship:** Gustavo\n- **Women:** Amanda\n- **Men:** Gustavo\n- **Integration:** Stephanie\n- **Deacons:** Gustavo\n- **Events:** Rose\n- **Media:** Talita | **Sound & Multimedia:** William | **Maintenance:** Marco\n\n**Outreach:**\n- **Community Action:** Steve\n- **Ágape Project:** Mafê\n- **Jiu-jitsu:** Emerson`
-      : `Estes são os ministérios da **IB Farol** (página \`/ministerios\`):\n\n**Dentro da Igreja:**\n- **.JPEG (Jovens):** Líder Gustavo\n- **Farol Kids (Infantil):** Líder Débora\n- **Louvor:** Líder Gustavo\n- **Mulheres:** Líder Amanda\n- **Homens:** Líder Gustavo\n- **Integração:** Líder Stephanie\n- **Diaconia:** Líder Gustavo\n- **Eventos:** Líder Rose\n- **Mídia:** Líder Talita | **Som e Multimídia:** Líder William | **Manutenção:** Líder Marco\n\n**Para Fora (Comunidade):**\n- **Ação Comunitária:** Líder Steve\n- **Projeto Ágape:** Líder Mafê\n- **Jiu-jitsu:** Líder Emerson`;
+      ? `Our ministries at **IB Farol** (\`/ministerios\`):\n\n**Inside the Church:**\n- **.JPEG (Youth):** Gustavo\n- **Farol Kids (Children):** Débora\n- **Worship:** Gustavo\n- **Women:** Amanda\n- **Men:** Gustavo\n- **Integration:** Stephanie\n- **Deacons:** Gustavo\n- **Events:** Rose\n- **Media:** Talita | **Sound & Multimedia:** William | **Maintenance:** Marco\n\n**Outreach:**\n- **Community Action:** Steve\n- **Ágape Project:** Mafê`
+      : `Estes são os ministérios da **IB Farol** (página \`/ministerios\`):\n\n**Dentro da Igreja:**\n- **.JPEG (Jovens):** Líder Gustavo\n- **Farol Kids (Infantil):** Líder Débora\n- **Louvor:** Líder Gustavo\n- **Mulheres:** Líder Amanda\n- **Homens:** Líder Gustavo\n- **Integração:** Líder Stephanie\n- **Diaconia:** Líder Gustavo\n- **Eventos:** Líder Rose\n- **Mídia:** Líder Talita | **Som e Multimídia:** Líder William | **Manutenção:** Líder Marco\n\n**Para Fora (Comunidade):**\n- **Ação Comunitária:** Líder Steve\n- **Projeto Ágape:** Líder Mafê`;
   }
 
   if (q.includes("membro") || q.includes("classe") || q.includes("integracao") || q.includes("member")) {

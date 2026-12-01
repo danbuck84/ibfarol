@@ -47,7 +47,6 @@
     "min_recepcao": "Welcome Team",
     "min_infantil": "Farol Kids",
     "min_agape": "Agape Project",
-    "min_jiujitsu": "Jiu-jitsu (Coming soon)",
     "min_midia": "Media Team",
     "min_jovens": ".JPEG (Youth)",
     "min_manutencao": "Maintenance Team",
@@ -68,7 +67,6 @@
     "min_som": "Sound & Multimedia",
     "min_acao_list": "Community Outreach",
     "min_agape_list": "Agape",
-    "min_jiujitsu_list": "Jiu-jitsu",
     "role_leader": "Leader"
   },
   "Quote": {

@@ -108,7 +108,6 @@ export default function Ministries() {
             <ul className="space-y-4">
               <MinistryCard title={t('min_acao_list')} leader="Steve" role={t('role_leader')} icon="/icons/ibfarol-avatar-amarelo.svg" />
               <MinistryCard title={t('min_agape_list')} leader="Mafê" role={t('role_leader')} icon="/icons/ibfarol-avatar-escuro.svg" />
-              <MinistryCard title={t('min_jiujitsu_list')} leader="Emerson" role={t('role_leader')} icon="/icons/ibfarol-avatar-creme.svg" />
             </ul>
           </div>
         </div>
