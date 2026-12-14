@@ -50,3 +50,7 @@ next-env.d.ts
 # logs locais
 *.log
 /.data/
+
+# app do louvor: arquivos intermediários do preparo
+/scripts/louvor/cache/
+/scripts/louvor/__pycache__/

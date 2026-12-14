@@ -1,0 +1,78 @@
+# Letra de Emanuel, na ordem em que é cantada (formato explicado em isaias-9.txt).
+# Palavra terminada em "-" gruda na seguinte (sílabas de melisma acendem uma a uma).
+
+## Verso 1
+@melodia-feminina,melodia-masculina
+Numa santa noite, em Belém, brilhou
+No Oriente, estrela anunciou
+É noite de paz, eis que tudo dorme em derredor
+
+## Verso 2
+@melodia-feminina,melodia-masculina
+Profecia antiga se fez cumprir
+E nossa esperança fez ressurgir
+Numa manjedoura a dormir está o salvador
+
+## Verso 3
+@melodia-masculina
+Da virgem virá, à luz dará
+E será chamado Emanuel
+Vem libertar o seu povo finalmente
+
+## Refrão
+@melodia-masculina,contralto,baritono
+Oh, não temais, pois trago boas-novas
+Cantai nos altos céus, dai glória
+Hoje nos nasceu Cristo, nosso salvador
+Deus se fez homem, nasce uma criança
+Natal, nasceu nossa esperança
+Terra e céus se prostram ao bebê Jesus
+Emanuel
+@contralto,baritono
+Cristo, Deus conosco, Emanuel
+Cristo, Deus conosco, Emanuel
+
+## Dueto
+@melodia-masculina,melodia-feminina,contralto,baritono
+Verbo em carne entre nós habitou
+Em verdade e graça se revelou
+Do Filho unigênito vimos glória e esplendor
+
+## Refrão
+@melodia-masculina,melodia-feminina,contralto,baritono
+Oh, não temais, pois trago boas-novas
+Cantai nos altos céus, dai glória
+Hoje nos nasceu Cristo, nosso salvador
+Deus se fez homem, nasce uma criança
+Natal, nasceu nossa esperança
+Terra e céus se prostram ao bebê Jesus
+@melodia-feminina
+Emanueeel
+
+## Interlúdio
+@melodia-masculina,melodia-feminina,contralto
+Ô- ô- ô…
+
+## Antes do refrão
+@melodia-masculina
+Filho em amor se entregou
+Homem-Deus, nosso libertador
+Emanuel, Deus conosco eternamente
+
+## Refrão final
+@melodia-feminina
+Oh, não temais, pois trago boas-novas
+Cantai nos altos céus, dai glória
+@melodia-masculina,melodia-feminina,contralto,baritono
+Hoje nos nasceu Cristo, nosso salvador
+Deus se fez homem, nasce uma criança
+Natal, nasceu nossa esperança
+Terra e céus se prostram ao bebê Jesus
+@melodia-feminina
+Emanuel
+@contralto,baritono
+Glo- o- o- o… Glória!
+
+## Final
+@melodia-masculina,melodia-feminina,contralto,baritono
+Deus conosco, Emanuel
