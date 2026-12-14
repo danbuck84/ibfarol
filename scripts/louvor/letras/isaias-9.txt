@@ -1,0 +1,86 @@
+# Letra de Isaías 9, na ordem em que é cantada.
+# "## Nome" abre uma seção. "@voz,voz" diz quem canta as linhas seguintes (usado para achar o tempo das palavras).
+# Linha começando com "!" só aparece para quem a canta (contracanto: cada naipe vê a própria letra).
+
+## Primeira parte
+@melodia-masculina
+Povo que em trevas, morte e dor
+Antes andou
+Viu resplandecer-lhe grande luz
+Que então brilhou
+Foi quebrado o jugo
+E da opressão nos libertou
+Diante Dele a Terra se alegrou
+O Rei chegou
+
+## Refrão
+@melodia-masculina
+Porque um menino a nós nasceu
+Homem Deus, um filho se nos deu
+Em Seus ombros, o governo está
+Jesus Cristo, o Príncipe da Paz
+
+## Segunda parte
+@melodia-feminina
+E encarnado o Filho, o verbo
+A si se esvaziou
+Vimos Sua glória, Deus a nós
+Se revelou
+@melodia-masculina,melodia-feminina
+Esperança e graça ofereceu
+Ao pecador
+@melodia-masculina
+Sobre si tomou a nossa cruz
+Mas ressuscitou
+
+## Refrão
+@melodia-masculina,melodia-feminina,soprano,contralto,baritono
+Porque um menino a nós nasceu
+Homem Deus, um filho se nos deu
+Em Seus ombros, o governo está
+Jesus Cristo, o Príncipe da Paz
+
+## Ponte
+@melodia-masculina
+Seu nome é
+Maravilhoso, Conselheiro
+Ele é
+Deus Forte, Pai da Eternidade
+Ele é
+Rei exaltado nas alturas, Ele é
+Seu nome é
+@melodia-masculina,melodia-feminina,soprano,contralto,baritono
+Seu nome é
+Maravilhoso, Conselheiro
+Ele é
+Deus Forte, Pai da Eternidade
+Ele é
+Rei exaltado nas alturas
+Cristo, Príncipe da Paz
+
+## Refrão
+@melodia-masculina,melodia-feminina,soprano,contralto,baritono
+Porque um menino a nós nasceu
+Homem Deus, um filho se nos deu
+Em Seus ombros, o governo está
+Jesus Cristo, o Príncipe da Paz
+
+## Refrão final
+@soprano,contralto,baritono
+!Porque um menino a nós nasceu
+!Homem Deus, um filho se nos deu
+!Em Seus ombros, o governo está
+!Jesus Cristo, o Príncipe da Paz
+@melodia-masculina,melodia-feminina
+!Seu nome é Maravilhoso, Conselheiro
+!Ele é Deus Forte, Pai da Eternidade
+!Ele é Rei exaltado nas alturas
+!Cristo, Príncipe da Paz
+@melodia-masculina,melodia-feminina,soprano,contralto,baritono
+Jesus Cristo, o Príncipe da Paz
+Jesus Cristo, o Príncipe da Paz
+
+## Final
+@melodia-masculina
+Paz na terra aos homens anunciar
+Nos nasceu o Príncipe da Paz

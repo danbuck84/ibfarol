@@ -16,6 +16,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Os MP3 do app do louvor (scripts/louvor/cache) nunca entram no pacote do servidor:
+  // na Netlify eles vêm do Netlify Blobs.
+  outputFileTracingExcludes: {
+    "/api/louvor/**": ["./scripts/louvor/cache/**/*"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

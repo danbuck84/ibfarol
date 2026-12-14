@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "isaias-9",
+    "title": "Isaías 9",
+    "artist": "Purples",
+    "key": "G",
+    "bpm": 73,
+    "voices": [
+      "soprano",
+      "contralto",
+      "baritono",
+      "melodia-feminina",
+      "melodia-masculina"
+    ]
+  },
+  {
+    "slug": "emanuel",
+    "title": "Emanuel",
+    "artist": "Purples",
+    "key": "C",
+    "bpm": 113,
+    "voices": [
+      "contralto",
+      "baritono",
+      "melodia-feminina",
+      "melodia-masculina"
+    ]
+  },
+  {
+    "slug": "surgem-anjos",
+    "title": "Surgem Anjos Proclamando",
+    "artist": "Os Meireles",
+    "key": "F",
+    "bpm": 105,
+    "voices": [
+      "melodia-feminina",
+      "melodia-masculina"
+    ]
+  }
+]
