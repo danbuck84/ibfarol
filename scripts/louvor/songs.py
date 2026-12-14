@@ -6,13 +6,15 @@ APP = KITS + "/Kits App"
 # Tom e andamento vêm do PDF "Letra e Cifra" de cada música.
 SONGS = [
     {
+        # As melodias usam os mixes "(destaque)" da pasta do kit: em Kits App, "Lead Soprano" e
+        # "Lead Tenor" de Isaías 9 eram o mesmo arquivo, com as duas vozes no mesmo volume.
         "slug": "isaias-9", "title": "Isaías 9", "artist": "Purples", "dir": "Isaías 9", "key": "G", "bpm": 73, "meter": 4,
         "voices": {
             "soprano": {"mix": "01 Coro Soprano - Isaías 9.mp3", "stems": ["04 Coro Soprano (sem efeito) - Isaías 9.mp3"]},
             "contralto": {"mix": "02 Coro Contralto - Isaías 9.mp3", "stems": ["05 Coro Contralto (sem efeito) - Isaías 9.mp3"]},
             "baritono": {"mix": "03 Coro Barítono - Isaías 9.mp3", "stems": ["07 Coro Barítono 1 (sem efeito) - Isaías 9.mp3", "08 Coro Barítono 2 (sem efeito) - Isaías 9.mp3"]},
-            "melodia-feminina": {"mix": "Lead Soprano - Isaías 9.mp3", "stems": ["03 Voz Feminina - Isaías 9.mp3"]},
-            "melodia-masculina": {"mix": "Lead Tenor - Isaías 9.mp3", "stems": ["02 Voz Masculina - Isaías 9.mp3"]},
+            "melodia-feminina": {"mix": "../Isaías 9/05 Voz Feminina (destaque) - Isaías 9.mp3", "stems": ["03 Voz Feminina - Isaías 9.mp3"]},
+            "melodia-masculina": {"mix": "../Isaías 9/04 Voz Masculina (destaque) - Isaías 9.mp3", "stems": ["02 Voz Masculina - Isaías 9.mp3"]},
         },
     },
     {
